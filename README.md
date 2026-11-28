@@ -120,7 +120,7 @@ To try the app or test changes without a server, get the code with `git clone ht
 public/        the app (index.html, style.css, app.js, icons)
   manifest.webmanifest  PWA manifest
   sw.js                 service worker (offline support)
-Caddyfile      web server config
+Caddyfile      web server config (also serves robots.txt and sitemap.xml)
 Dockerfile     Caddy image with the app baked in
 docker-compose.yml
 setup-droplet.sh   one-time droplet setup
