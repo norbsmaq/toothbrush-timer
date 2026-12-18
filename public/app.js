@@ -196,6 +196,20 @@
       if (Ctx) audioCtx = new Ctx();
     }
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    unlockSpeech();
+  }
+
+  // Some browsers (notably Safari on iPhone/iPad) only allow speech after
+  // speak() has been called directly from a tap. The timer speaks from a
+  // timer callback, so prime it with a silent utterance on the Start tap.
+  let speechUnlocked = false;
+
+  function unlockSpeech() {
+    if (speechUnlocked || !settings.voice || !('speechSynthesis' in window)) return;
+    const u = new SpeechSynthesisUtterance(' ');
+    u.volume = 0;
+    speechSynthesis.speak(u);
+    speechUnlocked = true;
   }
 
   function tone(freq, start, dur, vol = 0.3, type = 'sine') {
@@ -226,7 +240,9 @@
 
   function say(text) {
     if (!settings.voice || !('speechSynthesis' in window)) return;
+    speechUnlocked = true;
     speechSynthesis.cancel();
+    speechSynthesis.resume();
     speechSynthesis.speak(new SpeechSynthesisUtterance(text));
   }
 
